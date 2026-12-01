@@ -1,0 +1,16 @@
+[Unit]
+Description=Server monitoring dashboard (server-dash)
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/server-dash
+ExecStart=/usr/bin/node /opt/server-dash/app.js
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

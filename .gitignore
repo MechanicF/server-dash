@@ -1,0 +1,4 @@
+config.json
+actions.log
+node_modules/
+*.log
